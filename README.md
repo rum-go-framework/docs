@@ -85,6 +85,26 @@ GitHub-flavoured Markdown and nothing site-specific.
 - **Set the repo's GitHub description**: it becomes the page's meta
   description and search snippet.
 
+### Layout
+
+The content column is narrow (about 75 characters), and the "On this page"
+sidebar lists `##` and `###` headings. Write for scanning:
+
+- **Section order:** Install, Usage, concept sections, API, Errors,
+  Concurrency, Anti-patterns, Testing. Skip what doesn't apply.
+- **One `###` per distinct thing** (function, middleware, backend) instead
+  of long bullets. Never go deeper than `###`.
+- **Keep things short.** A bullet is 1–2 lines and a paragraph is one idea
+  of at most 4 lines. Longer becomes a `###` or gets split.
+- **Signatures go in a ` ```go ` block** under their heading, not inline in
+  a sentence. Inline code is for identifiers and values.
+- **Code lines stay under 80 columns.** Comments go above the line, not
+  after it, and every code block gets one lead-in sentence.
+- **Tables are for short cells only** (about 10 words each). Anything longer
+  becomes a subsection.
+- **Each anti-pattern is a `###` named after the mistake,** with 1–3
+  sentences on why and optional Wrong/Right code.
+
 ## Publishing a README change right away
 
 The nightly run picks up changes on its own. To publish sooner, run
