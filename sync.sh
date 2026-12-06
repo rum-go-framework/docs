@@ -8,7 +8,7 @@ cd "$(dirname "$0")"
 find "$out" -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} +
 
 gh repo list "$org" --no-archived --visibility public --limit 500 \
-  --json name,description --jq '.[] | [.name, .description // ""] | @tsv' |
+  --json name,description --jq '.[] | "\(.name)\t\(.description // "" | @json)"' |
 while IFS=$'\t' read -r repo desc; do
   [[ $repo == docs || $repo == .github ]] && continue
   if [[ ${LOCAL:-} == 1 ]]; then
@@ -18,7 +18,7 @@ while IFS=$'\t' read -r repo desc; do
   fi
   mkdir -p "$out/$repo"
   {
-    printf -- '---\ntitle: %s\ndescription: %s\n---\n\n' "$repo" "${desc//\"/}"
+    printf -- '---\ntitle: %s\ndescription: %s\n---\n\n' "$repo" "$desc"
     printf '[GitHub](https://github.com/%s/%s) · [pkg.go.dev](https://pkg.go.dev/github.com/%s/%s)\n\n' "$org" "$repo" "$org" "$repo"
     # Drop the leading H1 (the theme prints the title) and point relative links at GitHub.
     # Code is left alone: Go generics like `From[T](r.Context())` look like links.
